@@ -12,6 +12,8 @@ import PropertyDetails from './components/property-details'
 import Header from './components/Header'
 import HouseList from './components/home/HouseList'
 import Footer from './components/Footer'
+import * as admin from './components/admin'
+import { occupationInput, profileAdmin } from './formSource'
 
 function App() {
   const { user, loading, error } = useAuth()
@@ -34,6 +36,21 @@ function App() {
             <Route path="/creat-ads" element={<Ads />} />
             <Route path="/about" element={<About />} />
             <Route path="/property/:id" element={<PropertyDetails />} />
+            <Route path="/admin">
+              <Route path="login" element={<admin.Login />} />
+              <Route path="dashboard" element={<admin.Dashboard />} />
+              <Route
+                path="profile"
+                element={
+                  <admin.ProfileAdmin
+                    inputs={profileAdmin}
+                    title="Edit profile"
+                  />
+                }
+              />
+              <Route path="users" element={<admin.ListUser />} />
+              <Route path="occupations" element={<admin.OccupationsUser />} />
+            </Route>
           </Routes>
           <Footer />
         </BrowserRouter>

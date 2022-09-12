@@ -22,7 +22,6 @@ const HouseList = () => {
     )
   }
 
-  console.log('adds.length', adds.length)
   if (adds.length < 1) {
     return (
       <div className="text-center text-3xl text-gray-400 mt-48">
