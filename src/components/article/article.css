@@ -1,0 +1,38 @@
+.box1{
+    max-width: 1300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+   padding: 20px;
+    margin-top: 10%;
+    background-color: #DCDCDC;
+    border-radius: 20px;    
+}
+.img1{
+    background-color: #DCDCDC;
+
+    margin-left: -24%;
+    height: 200px;
+    width: 200px;
+    border-radius: 30px ;
+   
+}
+.butt1{
+    font-size: 30px;
+    margin-right: -450%;
+    padding: 8px 12px 8px 12px ;
+    margin-top: 10%;
+    margin-bottom: 20px;
+    border: none;   
+    border-radius: 10px;
+}
+.butt1:hover{
+    color: white;
+    background-color: #48bb78;
+}
+.box2{
+    background-color: #DCDCDC;
+}
+.box3{
+    max-width: 200px;
+}
