@@ -15,16 +15,18 @@ const HouseList = () => {
   const showMore = () => {
     setVisible(prevValue => prevValue + 3)
   }
+
   if (loading) {
     return (
       <ImSpinner2 className="mx-auto animate-spin text-violet-700 text-4xl mt-[200px]" />
     )
   }
 
+  console.log('adds.length', adds.length)
   if (adds.length < 1) {
     return (
       <div className="text-center text-3xl text-gray-400 mt-48">
-        Sorry, nothing was found.
+        Sorry, nothing was found
       </div>
     )
   }

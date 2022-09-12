@@ -9,6 +9,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useAuth } from 'services/auth'
 import HouseContextProvider from 'context/HouseContext'
 import PropertyDetails from './components/property-details'
+import Header from './components/Header'
+import HouseList from './components/home/HouseList'
+import Footer from './components/Footer'
 
 function App() {
   const { user, loading, error } = useAuth()
@@ -18,18 +21,21 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="max-w-[1440px] mx-auto bg-white">
       <HouseContextProvider>
         <BrowserRouter>
+          <Header />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/HouseList" element={<HouseList />} />
             <Route path="/signin" element={<Signin />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/creat-ads" element={<Ads />} />
             <Route path="/about" element={<About />} />
             <Route path="/property/:id" element={<PropertyDetails />} />
           </Routes>
+          <Footer />
         </BrowserRouter>
       </HouseContextProvider>
     </div>

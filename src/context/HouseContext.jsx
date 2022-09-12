@@ -30,11 +30,16 @@ const HouseContextProvider = ({ children }) => {
     const addsCollectionRef = collection(db, 'adds')
     const getAdds = async () => {
       const data = await getDocs(addsCollectionRef)
-      console.log(data.docs.map(d => ({ ...d.data(), id: d.id })))
-      setAdds(data.docs.map(doc => ({ ...doc.data(), id: doc.id })))
+      console.log(
+        'ads',
+        data.docs.map(d => ({ ...d.data(), id: d.id }))
+      )
+      setAdds(data.docs.map(d => ({ ...d.data(), id: d.id })))
     }
     getAdds()
   }, [])
+
+  console.log('adds', adds)
 
   useEffect(() => {
     //return all countries
