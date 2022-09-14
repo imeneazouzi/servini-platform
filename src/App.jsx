@@ -39,15 +39,6 @@ function App() {
             <Route path="/admin">
               <Route path="login" element={<admin.Login />} />
               <Route path="dashboard" element={<admin.Dashboard />} />
-              <Route
-                path="profile"
-                element={
-                  <admin.ProfileAdmin
-                    inputs={profileAdmin}
-                    title="Edit profile"
-                  />
-                }
-              />
               <Route path="users" element={<admin.ListUser />} />
               <Route path="occupations" element={<admin.OccupationsUser />} />
             </Route>
