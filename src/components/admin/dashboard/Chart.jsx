@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   AreaChart,
   Area,
@@ -49,22 +49,34 @@ const monthSixQuery = query(
   where('Timestamp', '<=', monthSix),
   where('Timestamp', '>', monthSeven)
 )
-const monthOneData = await getDocs(monthOneQuery)
-const monthTwoData = await getDocs(monthTwoQuery)
-const monthThreehData = await getDocs(monthThreeQuery)
-const monthFourData = await getDocs(monthFourQuery)
-const monthFiveData = await getDocs(monthFiveQuery)
-const monthSixData = await getDocs(monthSixQuery)
 
-const data = [
-  { name: monthSix, Total: monthSixData.docs.length },
-  { name: monthFive, Total: monthFiveData.docs.length },
-  { name: monthFour, Total: monthFourData.docs.length },
-  { name: monthThree, Total: monthThreehData.docs.length },
-  { name: monthTwo, Total: monthTwoData.docs.length },
-  { name: monthOne, Total: monthOneData.docs.length },
-]
+async function getData() {
+  const monthOneData = await getDocs(monthOneQuery)
+  const monthTwoData = await getDocs(monthTwoQuery)
+  const monthThreehData = await getDocs(monthThreeQuery)
+  const monthFourData = await getDocs(monthFourQuery)
+  const monthFiveData = await getDocs(monthFiveQuery)
+  const monthSixData = await getDocs(monthSixQuery)
+
+  const data = [
+    { name: monthSix, Total: monthSixData.docs.length },
+    { name: monthFive, Total: monthFiveData.docs.length },
+    { name: monthFour, Total: monthFourData.docs.length },
+    { name: monthThree, Total: monthThreehData.docs.length },
+    { name: monthTwo, Total: monthTwoData.docs.length },
+    { name: monthOne, Total: monthOneData.docs.length },
+  ]
+
+  return data
+}
+
 const Chart = () => {
+  const [data, setData] = useState([])
+
+  useEffect(() => {
+    getData().then(data => setData(data))
+  }, [])
+
   return (
     <div className="chart">
       <div className="title">Last six months (adds)</div>
