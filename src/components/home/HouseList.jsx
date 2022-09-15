@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 import { ImSpinner2 } from 'react-icons/im'
 
 const HouseList = () => {
-  const { adds, loading } = useContext(HouseContext)
+  const { adds, loading,  } = useContext(HouseContext)
   const [visible, setVisible] = useState(6)
   const showMore = () => {
     setVisible(prevValue => prevValue + 3)

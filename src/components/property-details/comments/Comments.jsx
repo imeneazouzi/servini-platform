@@ -8,8 +8,10 @@ import {
   updateComment as updateCommentApi,
   deleteComment as deleteCommentApi,
 } from 'services/api'
+import { useAuth } from 'services/auth'
 
 const Comments = ({ commentsUrl, currentUserId }) => {
+  const { isLoggedIn } = useAuth()
   const [backendComments, setBackendComments] = useState([])
   const [activeComment, setActiveComment] = useState(null)
   const rootComments = backendComments.filter(
@@ -61,8 +63,12 @@ const Comments = ({ commentsUrl, currentUserId }) => {
   return (
     <div className="comments">
       <h3 className="comments-title">Comments</h3>
-      <div className="comment-form-title">Write comment</div>
-      <CommentForm submitLabel="Write" handleSubmit={addComment} />
+      {isLoggedIn ? (
+        <>
+          <div className="comment-form-title">Write comment</div>
+          <CommentForm submitLabel="Write" handleSubmit={addComment} />
+        </>
+      ) : null}
       <div className="comments-container">
         {rootComments.map(rootComment => (
           <Comment

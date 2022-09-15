@@ -4,12 +4,82 @@ import {
   useSignInWithEmailAndPassword,
 } from 'react-firebase-hooks/auth'
 import { auth, db, storage } from './firebase'
-import { setDoc, doc, getDoc, collection } from 'firebase/firestore'
+import {
+  setDoc,
+  doc,
+  getDoc,
+  getDocs,
+  collection,
+  addDoc,
+  query,
+  where,
+} from 'firebase/firestore'
 import { signOut } from 'firebase/auth'
 import { ref as storageRef, getDownloadURL } from 'firebase/storage'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useUploadFile } from 'react-firebase-hooks/storage'
 import { useNavigate } from 'react-router-dom'
+
+export function useCreateAds() {
+  const insert = useInsert('adds')
+  const { data: user } = useAuth()
+  const push = useNavigate()
+  const [uploadFile, uploading] = useUploadFile()
+
+  console.log({
+    user,
+  })
+  const create = useCallback(
+    async data => {
+      console.log('data', data)
+      const result = await uploadFile(
+        storageRef(
+          storage,
+          `ads-images/${Math.floor(Math.random() * 1000)}.${
+            data?.file?.type.split('/')[1]
+          }`
+        ),
+        data.image
+      )
+      const url = await getDownloadURL(result.ref)
+
+      console.log({ user })
+
+      delete data.file
+      const _data = {
+        ...data,
+        addImage: url,
+        userID: user.id,
+        username: user.name + ' ' + user.familyname,
+        star: Math.floor(Math.random() * 10),
+        userImage: user.image,
+        numero: user.number,
+      }
+      console.log({ _data })
+      await insert.insert(null, _data)
+      push('/profile')
+    },
+    [user]
+  )
+
+  return {
+    loading: insert.loading || uploading,
+    error: insert.error,
+    create,
+  }
+}
+export function useLogout() {
+  const { setData, isLoggedIn } = useAuth()
+  const navigate = useNavigate()
+  return {
+    isLoggedIn,
+    logout: useCallback(() => {
+      signOut(auth)
+      navigate('/login')
+      setData(null)
+    }, [navigate]),
+  }
+}
 
 export function useLogin() {
   const [login, _user, loading, _error] = useSignInWithEmailAndPassword(auth)
@@ -30,16 +100,53 @@ export function useLogin() {
   return { login, loading, error }
 }
 
-export function useLogout() {
-  const logout = useCallback(() => {
-    signOut(auth)
-  }, [])
-  return logout
+export function useProtected(role) {
+  const { loading, data } = useAuth()
+
+  if (loading) return { loading: true }
+
+  if (!data) {
+    return { loading: false, is: null }
+  }
+
+  if (role && data.role !== 'admin') {
+    return { loading: false, is: null }
+  }
+
+  return { loading: false, is: true }
+}
+
+export function useGetMyAds() {
+  const { loading, data } = useAuth()
+  const [adsData, setAds] = useState([])
+
+  const load = useCallback(async () => {
+    if (data && !loading) {
+      const _ref = collection(db, `adds`)
+      console.log('userID', '==', data.id)
+      const querySnapshot = await getDocs(
+        query(_ref, where('userID', '==', data.id))
+      )
+      let adds = []
+      querySnapshot.forEach(doc => {
+        adds.push({ ...doc.data(), id: doc.id })
+      })
+      setAds(adds)
+    }
+  }, [loading, data])
+
+  useEffect(() => {
+    load()
+  }, [loading, data])
+
+  return { loading, data: adsData }
 }
 
 export function useAuth() {
-  const [user, loading, error] = useAuthState(auth)
+  const [user, authLoading, error] = useAuthState(auth)
   const [data, setData] = useState(null)
+  const [loading, setLoading] = useState(null)
+
   const isLoggedIn = useMemo(() => {
     return !!user
   }, [])
@@ -47,10 +154,12 @@ export function useAuth() {
   useEffect(() => {
     const fn = async () => {
       if (user) {
-        // const ref = collection(db, `users/${user.uid}`)
-        const ref = collection(db, `users/`, 'test/', '/')
-        const _data = await getDoc(ref)
-        setData(_data)
+        setLoading(true)
+        const ref = doc(db, `users`, user.uid)
+        const document = await getDoc(ref)
+        const _data = document.data()
+        setData({ ..._data, id: user.uid })
+        setLoading(false)
       }
     }
 
@@ -60,8 +169,9 @@ export function useAuth() {
   return {
     isLoggedIn,
     data,
-    loading,
+    loading: loading || authLoading,
     error,
+    setData,
   }
 }
 
@@ -74,7 +184,12 @@ function useInsert(_collection) {
       setLoading(true)
       setError(null)
       setSuccess(false)
-      await setDoc(doc(db, _collection, id), data)
+      if (id) {
+        await setDoc(doc(db, _collection, id), data)
+      } else {
+        const ref = collection(db, _collection)
+        await addDoc(ref, data)
+      }
       setLoading(false)
       setSuccess(true)
     } catch (error) {

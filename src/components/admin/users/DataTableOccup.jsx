@@ -95,7 +95,7 @@ const DataTableOccup = () => {
       <div className="datatabletitle">
         List of Occupation
         <Link
-          to="/occupation/new"
+          to="/admin/occupations/new"
           style={{ textDecoration: 'none' }}
           className="link"
         >

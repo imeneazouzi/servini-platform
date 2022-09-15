@@ -1,15 +1,40 @@
 import React, { useState } from 'react'
 import './Navbar.css'
 import { NavLink } from 'react-router-dom'
+import { useLogout, useProtected } from 'services/auth'
+import { useAuth } from 'services/auth'
 
 const NavBar = () => {
+  const { logout, isLoggedIn } = useLogout()
+  const { loading, is } = useProtected()
   const [activeHam, setActiveHam] = useState(false)
+
+  if (loading) {
+    return <div>Loading...</div>
+  }
+
   const menuItems = (
     <>
       <NavLink to="/">Home</NavLink>
       <NavLink to="/HouseList">Services</NavLink>
       <NavLink to="/about">About</NavLink>
-      <NavLink to="/signin">Sign in</NavLink>
+
+      {isLoggedIn ? (
+        <>
+          <NavLink to="/profile">Profile</NavLink>
+          <button
+            onClick={logout}
+            className="bg-red-500 px-2 py-1 rounded-xl text-white"
+          >
+            Logout
+          </button>
+        </>
+      ) : (
+        <>
+          <NavLink to="/login">Login</NavLink>
+          <NavLink to="/signin">Sign in</NavLink>
+        </>
+      )}
     </>
   )
   return (

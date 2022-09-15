@@ -19,28 +19,28 @@ const SidebarAdmin = () => {
       <div className="center">
         <ul>
           <p className="title">MAIN</p>
-          <Link to="/" style={{ textDecoration: 'none' }}>
+          <Link to="/admin/dashboard" style={{ textDecoration: 'none' }}>
             <li>
               <span>Dashboard</span>
             </li>
           </Link>
           <p className="title">LIST</p>
-          <Link to="/users" style={{ textDecoration: 'none' }}>
+          <Link to="/admin/users" style={{ textDecoration: 'none' }}>
             <li>
               <span>Users</span>
             </li>
           </Link>
-          <Link to="/ads" style={{ textDecoration: 'none' }}>
+          {/* <Link to="/admin/ads" style={{ textDecoration: 'none' }}>
             <li>
               <span>Ads</span>
             </li>
-          </Link>
-          <Link to="/occupation" style={{ textDecoration: 'none' }}>
+          </Link> */}
+          <Link to="/admin/occupations" style={{ textDecoration: 'none' }}>
             <li>
               <span>Occupation</span>
             </li>
           </Link>
-          <Link to="/comments" style={{ textDecoration: 'none' }}>
+          <Link to="/admin/comments" style={{ textDecoration: 'none' }}>
             <li>
               <span>Comments</span>
             </li>

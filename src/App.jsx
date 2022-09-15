@@ -14,6 +14,7 @@ import HouseList from './components/home/HouseList'
 import Footer from './components/Footer'
 import * as admin from './components/admin'
 import { occupationInput, profileAdmin } from './formSource'
+import Protected from './components/Protected'
 
 function App() {
   const { user, loading, error } = useAuth()
@@ -33,14 +34,66 @@ function App() {
             <Route path="/HouseList" element={<HouseList />} />
             <Route path="/signin" element={<Signin />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/creat-ads" element={<Ads />} />
+            <Route
+              path="/creat-ads"
+              element={
+                <Protected>
+                  <Ads />
+                </Protected>
+              }
+            />
             <Route path="/about" element={<About />} />
             <Route path="/property/:id" element={<PropertyDetails />} />
             <Route path="/admin">
-              <Route path="login" element={<admin.Login />} />
-              <Route path="dashboard" element={<admin.Dashboard />} />
-              <Route path="users" element={<admin.ListUser />} />
-              <Route path="occupations" element={<admin.OccupationsUser />} />
+              <Route
+                path="dashboard"
+                element={
+                  <Protected role="admin">
+                    <admin.Dashboard />
+                  </Protected>
+                }
+              />
+              <Route
+                path="users"
+                element={
+                  <Protected role="admin">
+                    <admin.ListUser />
+                  </Protected>
+                }
+              />
+              <Route
+                path="occupations"
+                element={
+                  <Protected role="admin">
+                    <admin.OccupationsUser />
+                  </Protected>
+                }
+              />
+
+              <Route
+                path="occupations/new"
+                element={
+                  <Protected role="admin">
+                    <admin.NewOccupation />
+                  </Protected>
+                }
+              />
+
+              <Route
+                path="comments"
+                element={
+                  <Protected role="admin">
+                    <admin.Comments />
+                  </Protected>
+                }
+              />
+
+              <Route
+                path="ads"
+                element={
+                  <Protected role="admin">{/* <admin.Ads /> */}</Protected>
+                }
+              />
             </Route>
           </Routes>
           <Footer />

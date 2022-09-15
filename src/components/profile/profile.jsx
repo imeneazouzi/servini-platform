@@ -9,14 +9,28 @@ import {
 import { BsFillStarFill, BsFacebook } from 'react-icons/bs'
 import IM from './im.jpg'
 import img from './im.jpg'
+import { useAuth, useGetMyAds } from 'services/auth'
+import Protected from '../Protected'
+
 const Profile = ({ add }) => {
+  const { loading, data } = useAuth()
+  const ads = useGetMyAds()
+
+  if (!data || loading) {
+    return <div>Loading...</div>
+  }
+
+  console.log('my ads', ads.data)
+
   return (
     <div>
       {/* <button className='ads'><span className='plus'>+</span> Add new ads</button> */}
       <div className="bo1"></div>
-      <img src={IM} alt="" className="image" />
+      <img src={data.image} alt="" className="image" />
       <div className="bo2">
-        <p>sou3ad hassen</p>
+        <p>
+          {data.name} {data.familyname}
+        </p>
       </div>
       <hr className="bo" />
 
@@ -25,38 +39,38 @@ const Profile = ({ add }) => {
           <div className="flex-1 w-full mb-8 bg-white border border-gray-300 rounded-lg px-6 py-8">
             <div className="flex items-center gap-x-4 mb-8">
               <div className="w-20 h-20 p-1 border border-gray-300 rounded-full">
-                <img src={IM} alt=""></img>
+                <img src={data.image} alt="" className="rounded-full"></img>
               </div>
               <div>
-                <div className="font-bold text-lg">houssem</div>
+                <div className="font-bold text-lg">
+                  {data.name} {data.family}
+                </div>
               </div>
             </div>
             <form className="flex flex-col gap-y-4 gap-x-4">
               <h1 className="  rounded w-full px-4 h-16 text-sm outline-none">
                 {' '}
-                i'm a professionel designer with heigh <br />
-                qualifications , great passion and have
-                <br /> the will to make my best{' '}
+                {data.bio}
               </h1>
               <hr />
               <h1 className="  rounded w-full px-4 h-7 text-sm outline-none">
                 {' '}
-                <span className="bg-[]"> Occupation : </span> designer{' '}
+                <span className="bg-[]"> Occupation : </span>
+                {data.services.map(item => (
+                  <span key={item}>{item} </span>
+                ))}
               </h1>
 
               <h1 className=" rounded w-full px-4 h-7 text-sm outline-none">
                 {' '}
-                Number : 24567878{' '}
+                Number : {data.number}{' '}
               </h1>
               <div className="grid grid-cols-10 gap-2 ml-20">
-                <h1 to="">
+                <a href={data['f-link']}>
                   {' '}
                   <BsFacebook />
-                </h1>
-                <h1 to="">
-                  {' '}
                   <AiFillInstagram />{' '}
-                </h1>
+                </a>
                 <h1 to="">
                   {' '}
                   <AiFillLinkedin />
@@ -80,43 +94,51 @@ const Profile = ({ add }) => {
             </form>
           </div>
 
-          <div className="bg-white shadow-1 p-5 rounded-lg  w-full max-w-[352px] mx-auto cursor-pointer hover:shadow-2xl transition">
-            <img className="mb-8" src={img} alt="" />
-            <div className="mb-4 flex gap-x-2 text-sm">
-              <div className="bg-green-500 rounded-full text-white px-3 inline-block">
-                design
-              </div>
-              <div className="bg-[#4D6876] rounded-full text-white px-3 inline-block">
-                monastir
-              </div>
-            </div>
-            <div className="flex items-center text-gray-600 gap-1">
-              <div className="w-10 h-10 p-1 border border-gray-300 rounded-full">
-                <img src={IM} alt=""></img>
-              </div>
-              <div>
-                <div className="text-[#808080] ">houssem</div>
-              </div>
-            </div>
-            <div className="text-lg font-semibold max-w-[260px]">
-              i will do your garden
-            </div>
-            <div className="flex gap-x-4 my-4">
-              <div className="flex items-center text-gray-600 gap-1">
-                <div className="text-[20px] rounded-full">
-                  <BsFillStarFill />
+          <div className="bg-white grid gap-4 w-[352px]">
+            {ads.data.map(item => (
+              <div
+                key={item.id}
+                className="bg-white shadow-1 p-5 rounded-lg  w-full max-w-[352px] mx-auto cursor-pointer hover:shadow-2xl transition"
+              >
+                <img src={item.addImage} alt="" />
+                <div className="mb-4 flex gap-x-2 text-sm">
+                  <div className="bg-green-500 rounded-full text-white px-3 inline-block">
+                    {item.category}
+                  </div>
+                  <div className="bg-[#4D6876] rounded-full text-white px-3 inline-block">
+                    {item.country}
+                  </div>
                 </div>
-                <div className="text-base">3/10</div>
+                <div className="flex items-center text-gray-600 gap-1">
+                  <div className="w-10 h-10 p-1 border border-gray-300 rounded-full">
+                    <img src={data.image} alt=""></img>
+                  </div>
+                  <div>
+                    <div className="text-[#808080] ">{item.username}</div>
+                  </div>
+                </div>
+                <div className="text-lg font-semibold max-w-[260px]">
+                  {item.label}
+                </div>
+                <div className="flex gap-x-4 my-4">
+                  <div className="flex items-center text-gray-600 gap-1">
+                    <div className="text-[20px] rounded-full">
+                      <BsFillStarFill />
+                    </div>
+                    <div className="text-base">{item.star}/10</div>
+                  </div>
+                </div>
+                <div className="text-lg font-semibold text-[#48bb78] mb-4">
+                  <span className="text-[#808080] ">starting at</span> ${' '}
+                  {item.price}
+                </div>
               </div>
-            </div>
-            <div className="text-lg font-semibold text-[#48bb78] mb-4">
-              <span className="text-[#808080] ">starting at</span> $ 100
-            </div>
+            ))}
           </div>
 
           <li className="flex">
             <a
-              href="/new"
+              href="/creat-ads"
               className="hover:border-green-500 hover:border-solid hover:bg-white hover:text-green-500 group w-full flex flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 text-sm leading-6 text-slate-900 font-medium my-2 py-40 px-20 "
             >
               <svg
@@ -136,4 +158,10 @@ const Profile = ({ add }) => {
     </div>
   )
 }
-export default Profile
+export default function () {
+  return (
+    <Protected>
+      <Profile />
+    </Protected>
+  )
+}
