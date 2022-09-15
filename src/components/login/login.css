@@ -3,7 +3,7 @@
     background-color: #edf2f7;
 }
 .main{
-  margin-top: 20%;
+  margin-top: 13%;
   
   font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -30,20 +30,28 @@
 .head{
   color: #48bb78;
   background-color: white;
+  text-align: center;
+  font-size: 30px;
+  margin-top: 30px;
+  margin-bottom: 20pt;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 .down-head{
   color: #706f6f;
 background-color: white;
+text-align: center;
+margin-bottom: 15px;
 }
 
 .ff{
-  margin: 10px 10px 10px 20px;
-  padding: 15px;
+  margin: 10px 10px 10px 40px;
+  padding: 16px;
   font-size: 100%;
   color: #3c3a3a;
   background-color: #DCDCDC;
   border: 0;
   font-family: "Roboto", sans-serif;
+  
 }
 .form-button{
     border-radius: 8px;
@@ -52,13 +60,13 @@ background-color: white;
       font-size: 1em;
       font-weight: 500;
       font-family: inherit;
-
+      color:white;
       cursor: pointer;
       transition: border-color 0.25s;
   margin-top: 10%;
- 
+ background-color: #48bb78!important;
   font: 120%,bold;
-  background-color: #48bb78;
+  margin-left: 31px;
   width: 80%;
 }
 .form-button:hover{
@@ -77,6 +85,7 @@ background-color: white;
     transition: border-color 0.25s;
   margin-top: 7%;
   font-size: 100%;
+  margin-left:70px ;
 }
 .form-button-f:hover{
     color: #48bb78;
@@ -84,22 +93,23 @@ background-color: white;
 }
 .text{
   font-size: 110%;
-  margin-top: 9%;
+  margin-top: 45px;
   margin-bottom: 0%;
+  text-align: center;
 }
 .creat-acc{
-    border-radius: 8px;
       border: 1px solid transparent;
+      margin-left: 790px;
       padding: 0.6em 1.2em;
       font-size: 1em;
       font-weight: 500;
       font-family: inherit;
-
+  
       cursor: pointer;
+    
       transition: border-color 0.25s;
   color: #48bb78;
   background-color: #edf2f7;
-  font:blod;
   font-size: 150%;
 }
 .creat-acc:hover{

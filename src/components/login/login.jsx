@@ -1,5 +1,7 @@
 import './login.css'
 import { useLogin } from 'services/auth'
+import { NavLink } from 'react-router-dom'
+import signin from '../creat-acc/signin1'
 
 const Login = () => {
   const { login, loading, error } = useLogin()
@@ -14,7 +16,7 @@ const Login = () => {
   return (
     <div className="main">
       <form className="log" onSubmit={submit} method="post">
-        <h1 className="head">Nom de site</h1>
+        <h1 className="head">Servini .</h1>
         <h2 className="down-head">make your life easier with our site</h2>
         <input
           id="adress"
@@ -53,9 +55,11 @@ const Login = () => {
         </button>
       </form>
       <p className="text">You don't have an account ?</p>
-      <button className="creat-acc" type="submit">
-        Create Accout!
-      </button>
+      <NavLink to="/signin ">
+        <button className="creat-acc" type="submit">
+          Create Accout!
+        </button>
+      </NavLink>
     </div>
   )
 }

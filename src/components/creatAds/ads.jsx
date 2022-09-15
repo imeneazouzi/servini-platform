@@ -6,7 +6,9 @@ import { Formiz, useForm, useField } from '@formiz/core'
 import { isRequired, isEmail, isNumber } from '@formiz/validations'
 import { useCreateAds } from 'services/auth'
 
+
 const required = {
+  
   rule: isRequired(),
   message: 'This field is required',
 }
@@ -36,6 +38,7 @@ const options = [
 ]
 
 const Ads = () => {
+  
   const form = useForm()
 
   const { loading, error, create } = useCreateAds()
@@ -71,8 +74,9 @@ const Ads = () => {
 
             <label className="suub-title">Your location:</label>
             <br />
-            <LocationInput  className="choosebox" name="country"  validations={[required]}/>
-
+            <div className="fixi1">
+              <LocationInput  className="choosebox" name="country"  validations={[required]}/>
+            </div>
             <br />
             <div className="boox4">
               <div className="fixi">

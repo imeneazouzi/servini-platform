@@ -114,19 +114,9 @@ const PropertyDetails = () => {
               </Link>
               <Link to="">
                 {' '}
-                <AiFillInstagram />{' '}
-              </Link>
-              <Link to="">
-                {' '}
-                <AiFillLinkedin />
-              </Link>
-              <Link to="">
-                {' '}
                 <MdOutgoingMail />
               </Link>
-              <Link to="">
-                <AiOutlineGithub />
-              </Link>
+              
             </div>
             <div className="flex gap-x-2">
               <NavLink

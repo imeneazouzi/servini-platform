@@ -148,7 +148,7 @@ const Signin = () => {
                   form.prevStep()
                 }}
               >
-                RETURN &lt; &lt;
+                RETURN 
               </button>
 
               <button className="next-button" disabled={loading}>
