@@ -52,33 +52,41 @@ const Ads = () => {
         <Formiz connect={form} onValidSubmit={onSubmit}>
           <form noValidate className="back" onSubmit={form.submit}>
             <h1 className="titlee">create your ads:</h1>
-
+            <h1 className="suub-title">Title of ad:</h1>
             <TextInput
               placeholder="propose a title"
               name="label"
-              validations={[required]}
+              validations={[required]} 
             />
-            <TextareaInput
+            <h1 className="suub-title">Description of ad:</h1>
+            <div className='box55'>
+              <TextareaInput
               placeholder="propose a description for your ads"
               name="description"
               validations={[required]}
-            />
+               />
+            </div>
+            
             <br />
 
-            <label className="suub-title">Your location</label>
+            <label className="suub-title">Your location:</label>
             <br />
-            <LocationInput name="country" validations={[required]} />
+            <LocationInput  className="choosebox" name="country"  validations={[required]}/>
 
             <br />
             <div className="boox4">
+              <div className="fixi">
               <SelectInput
+              
                 label="Service category"
                 name="category"
                 placeholder="Choose your services"
                 validations={[required]}
                 options={options}
               />
+              </div>
             </div>
+            <h1 className="suub-title">Your price:</h1>
             <TextInput
               placeholder="propose your price"
               name="price"

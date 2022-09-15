@@ -39,7 +39,7 @@ const Profile = ({ add }) => {
           <div className="flex-1 w-full mb-8 bg-white border border-gray-300 rounded-lg px-6 py-8">
             <div className="flex items-center gap-x-4 mb-8">
               <div className="w-20 h-20 p-1 border border-gray-300 rounded-full">
-                <img src={data.image} alt="" className="rounded-full"></img>
+                <img src={data.image} alt="" className="rof"></img>
               </div>
               <div>
                 <div className="font-bold text-lg">
@@ -65,23 +65,23 @@ const Profile = ({ add }) => {
                 {' '}
                 Number : {data.number}{' '}
               </h1>
-              <div className="grid grid-cols-10 gap-2 ml-20">
+              <h1 className=" rounded w-full px-4 h-7 text-sm outline-none">
+                {' '}
+                <m></m>
+                E-mail : {data.email}{' '}
+              </h1>
+              
+              <div className="grid grid-cols-10 gap-2 ml-5">
                 <a href={data['f-link']}>
                   {' '}
                   <BsFacebook />
-                  <AiFillInstagram />{' '}
+                   
                 </a>
-                <h1 to="">
-                  {' '}
-                  <AiFillLinkedin />
-                </h1>
-                <h1 to="">
-                  {' '}
-                  <MdOutgoingMail />
-                </h1>
-                <h1 to="">
-                  <AiOutlineGithub />
-                </h1>
+                
+                
+                   
+                
+              
               </div>
               <div className="flex gap-x-2">
                 <button

@@ -24,7 +24,7 @@ function App() {
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto bg-white">
+    <div className="max-w-[1770px] mx-auto bg-white">
       <HouseContextProvider>
         <BrowserRouter>
           <Header />

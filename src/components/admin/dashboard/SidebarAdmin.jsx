@@ -18,13 +18,13 @@ const SidebarAdmin = () => {
 
       <div className="center">
         <ul>
-          <p className="title">MAIN</p>
+          <p className="titleSide">MAIN</p>
           <Link to="/admin/dashboard" style={{ textDecoration: 'none' }}>
             <li>
               <span>Dashboard</span>
             </li>
           </Link>
-          <p className="title">LIST</p>
+          <p className="titleSide">LIST</p>
           <Link to="/admin/users" style={{ textDecoration: 'none' }}>
             <li>
               <span>Users</span>
@@ -45,7 +45,7 @@ const SidebarAdmin = () => {
               <span>Comments</span>
             </li>
           </Link>
-          <p className="title">USER</p>
+          <p className="titleSide">USER</p>
           <Link to="/profile" style={{ textDecoration: 'none' }}>
             <li>
               <span></span>

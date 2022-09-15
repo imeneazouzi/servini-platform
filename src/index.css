@@ -95,17 +95,21 @@ ul {
 .sidebar .center {
   padding-left: 20px;
 }
-.sidebar .center .title {
-  font-size: 10px;
+.sidebar .center .titleSide {
+  font-size: 17px;
+  margin-left: 20px;
   font-weight: bold;
   color: #999;
   margin-top: 15px;
   margin-bottom: 5px;
+  text-align: left;
 }
 .sidebar .center li {
   padding: 2%;
   cursor: pointer;
   align-items: center;
+  text-align: left;
+  margin-left: 20px;
 }
 .sidebar .center li:hover {
   background-color: #f5f5f5;
@@ -217,6 +221,10 @@ a {
   flex: 1;
   text-align: center;
 }
+.profile .profileContainer .bottom .left .img{
+    text-align: right;
+
+}
 .profile .profileContainer .bottom .right {
   flex: 2;
 }
@@ -245,13 +253,14 @@ a {
   text-align: center;
   margin-top: 10px; */
 }
+
 .profile .profileContainer .bottom .right form .formInput {
-  width: 40%;
-}
-.profile .profileContainer .bottom .right form .formInput {
-  align-items: center;
+  align-items: left;
   gap: 10px;
+  width: 40%;
+  text-align: left;
 }
+
 .profile .profileContainer .bottom .right form .formInput input {
   width: 100%;
   padding: 5px;
@@ -263,6 +272,7 @@ a {
   height: 100px;
   border-radius: 50%;
   object-fit: cover;
+  margin-left: 100px;
 }
 .chooseicon {
   width: 30px;
@@ -286,14 +296,14 @@ a {
   -webkit-box-shadow: 8px 8px 15px -8px rgba(0, 0, 0, 0.72);
   -moz-box-shadow: 8px 8px 15px -8px rgba(0, 0, 0, 0.72);
   border-radius: 10px;
-  height: 100px;
+  height: 120px;
 }
 .widget .left {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-.widget .left .title {
+.widget .left .titleWidget {
   font-weight: bold;
   font-size: 14px;
   color: #999;
@@ -436,19 +446,25 @@ a {
 }
 
 /*comment*/
+.comment {
+  margin-top: 40px;
+}
 .comment .commenttitle {
   font-size: 24px;
   color: gray;
-  margin: 10px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-left: 20px;
-}
+  margin-left: 150px;
+
+}  
 .comment .singleComment {
   padding: 2px 5px;
-  margin: 20px;
+  margin-top: 70px;
+  margin-bottom: 20px;
+  margin-left: 10px;
   border-radius: 5px;
+  padding-left: 10px;
+  text-align: left;
   border: 1px dotted #48bb78;
 }
 .comment .singleComment .deleteButton {
@@ -459,7 +475,8 @@ a {
   cursor: pointer;
   text-align: center;
   margin: 5px;
-  margin-left: 90%;
+  margin-left: 160PX;
+  width: 5Opx;
 }
 .comment .singleComment .cellImg {
   height: 40px;

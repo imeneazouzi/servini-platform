@@ -80,7 +80,7 @@ const Comment = () => {
                 <>
                   {/* <img onload='fetchSignle("3Md1nTb8XvZgD5i0tB0n")' className="cellImg" src={single.userImage} alt="avator"/>{single.name} */}
                   <p className="commentdate">
-                    {doc.Timestamp?.toDate().toUTCString()}
+                    {doc.createdAt}
                   </p>
                   <p>{doc.body}</p>
                   <div

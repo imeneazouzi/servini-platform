@@ -105,7 +105,7 @@ const ProfileAdmin = ({ inputs, title }) => {
           <div className="right">
             <form onSubmit={handleadd}>
               <div className="formInput">
-                <label htmlFor="file">
+                <label htmlFor="file" >
                   Image:
                   <img src={img} className="chooseicon" />
                 </label>

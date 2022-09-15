@@ -3,16 +3,23 @@
     padding-bottom: 30px;
     border-radius: 30px;
     background-color: #FFFFFF;
+    padding-right: 300px;
+    padding-left: 300px;
 }
 .titlee {
 
     color: #48bb78;
-    font-size: 300%;
+    font-size: 200%;
     margin-top: 3%;
     background-color: white;
 
 }
+.in1{
+    margin-left: 300px;
+    margin-top:10px;
+    background-color: #48bb78;
 
+}
 
 .tarea1{
 margin-top: 50px;
@@ -106,16 +113,20 @@ margin-top: 50px;
     cursor: pointer;
     transition: transform .2s ease-out;
 }
-
+.box55{
+    align-items: center;
+    align-content: center;
+    margin-left: 7%;
+}
 .file-inpuut label:hover {
     box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
     transition: .5s;
 }
 .suub-title{
     padding-right: 30px;
-    padding-left: 25px;
+    padding-left: 110px;
         font: bolder;
-        font-size: 40px;
+        font-size: 20px;
         color: #48bb78;
         margin-left: -10%;
         background-color: white;
@@ -148,11 +159,18 @@ margin-top: 50px;
     margin-left: 2%;
 }
 .boox4{
-    padding-top: 5%;
+
     padding-bottom: 5%;
-display: flex;
-    align-items: center;
-    
-margin-left: 30%;
+    margin-left: 10px;
     background-color: #fff;
+    
+
+}
+
+.fixi{
+    margin-right: 740px;
+}
+.boox4 label{
+
+    font-size: 20px!important;
 }
