@@ -39,7 +39,10 @@ export function useCreateAds() {
             data?.file?.type.split('/')[1]
           }`
         ),
-        data.image
+        data.image,
+        {
+          contentType: 'image/png',
+        }
       )
       const url = await getDownloadURL(result.ref)
 
@@ -68,6 +71,7 @@ export function useCreateAds() {
     create,
   }
 }
+
 export function useLogout() {
   const { setData, isLoggedIn } = useAuth()
   const navigate = useNavigate()

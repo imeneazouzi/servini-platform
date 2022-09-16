@@ -22,6 +22,10 @@ const Profile = ({ add }) => {
 
   console.log('my ads', ads.data)
 
+  console.log({
+    data,
+  })
+
   return (
     <div>
       {/* <button className='ads'><span className='plus'>+</span> Add new ads</button> */}
@@ -56,7 +60,7 @@ const Profile = ({ add }) => {
               <h1 className="  rounded w-full px-4 h-7 text-sm outline-none">
                 {' '}
                 <span className="bg-[]"> Occupation : </span>
-                {data.services.map(item => (
+                {data.services?.map(item => (
                   <span key={item}>{item} </span>
                 ))}
               </h1>
@@ -70,18 +74,12 @@ const Profile = ({ add }) => {
                 <m></m>
                 E-mail : {data.email}{' '}
               </h1>
-              
+
               <div className="grid grid-cols-10 gap-2 ml-5">
                 <a href={data['f-link']}>
                   {' '}
                   <BsFacebook />
-                   
                 </a>
-                
-                
-                   
-                
-              
               </div>
               <div className="flex gap-x-2">
                 <button
