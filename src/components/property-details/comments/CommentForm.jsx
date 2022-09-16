@@ -9,10 +9,11 @@ const CommentForm = ({
 }) => {
   const [text, setText] = useState(initialText)
   const isTextareaDisabled = text.length === 0
-  const onSubmit = event => {
-    event.preventDefault()
-    handleSubmit(text)
+  const onSubmit = async e => {
+    e.preventDefault()
+    await handleSubmit(text)
     setText('')
+    console.log('submitted')
   }
   return (
     <form onSubmit={onSubmit}>

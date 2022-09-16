@@ -9,27 +9,14 @@ import {
   deleteComment as deleteCommentApi,
 } from 'services/api'
 import { useAuth } from 'services/auth'
+import { useComments } from './use-comments'
 
 const Comments = ({ commentsUrl, currentUserId }) => {
   const { isLoggedIn } = useAuth()
+  const { comments, add } = useComments()
+
   const [backendComments, setBackendComments] = useState([])
   const [activeComment, setActiveComment] = useState(null)
-  const rootComments = backendComments.filter(
-    backendComment => backendComment.parentId === null
-  )
-  const getReplies = commentId =>
-    backendComments
-      .filter(backendComment => backendComment.parentId === commentId)
-      .sort(
-        (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-      )
-  const addComment = (text, parentId) => {
-    createCommentApi(text, parentId).then(comment => {
-      setBackendComments([comment, ...backendComments])
-      setActiveComment(null)
-    })
-  }
 
   const updateComment = (text, commentId) => {
     updateCommentApi(text).then(() => {
@@ -66,18 +53,18 @@ const Comments = ({ commentsUrl, currentUserId }) => {
       {isLoggedIn ? (
         <>
           <div className="comment-form-title">Write comment</div>
-          <CommentForm submitLabel="Write" handleSubmit={addComment} />
+          <CommentForm submitLabel="Write" handleSubmit={add} />
         </>
       ) : null}
       <div className="comments-container">
-        {rootComments.map(rootComment => (
+        {comments.map(rootComment => (
           <Comment
             key={rootComment.id}
             comment={rootComment}
-            replies={getReplies(rootComment.id)}
+            replies={rootComment.sub}
             activeComment={activeComment}
             setActiveComment={setActiveComment}
-            addComment={addComment}
+            addComment={add}
             deleteComment={deleteComment}
             updateComment={updateComment}
             currentUserId={currentUserId}
