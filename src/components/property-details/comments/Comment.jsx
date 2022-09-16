@@ -12,6 +12,7 @@ const Comment = ({
   addComment,
   parentId = null,
   currentUserId,
+  canReply,
 }) => {
   const isEditing =
     activeComment &&
@@ -25,7 +26,6 @@ const Comment = ({
   const timePassed = new Date() - new Date(comment.createdAt) > fiveMinutes
   const canDelete =
     currentUserId === comment.userID && replies.length === 0 && !timePassed
-  const canReply = Boolean(currentUserId)
   const canEdit = currentUserId === comment.userID && !timePassed
   const replyId = parentId ? parentId : comment.id
   const createdAt = new Date(comment.createdAt).toLocaleDateString()

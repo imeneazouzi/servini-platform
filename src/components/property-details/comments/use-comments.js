@@ -45,23 +45,19 @@ export function useComments() {
   }, [comments])
 
   const fetchComments = useCallback(async () => {
-    if (data && data.id) {
-      console.log(id)
-      console.log('get comments for user', data.id)
-      const ref = collection(db, 'comments')
-      const q = query(ref, where('propertyID', '==', id))
-      const querySnapshot = await getDocs(q)
-      let _comments = []
-      querySnapshot.forEach(doc => {
-        _comments.push({
-          ...doc.data(),
-          id: doc.id,
-          createdAt: doc.data().createdAt.toDate(),
-        })
+    const ref = collection(db, 'comments')
+    const q = query(ref, where('propertyID', '==', id))
+    const querySnapshot = await getDocs(q)
+    let _comments = []
+    querySnapshot.forEach(doc => {
+      _comments.push({
+        ...doc.data(),
+        id: doc.id,
+        createdAt: doc.data().createdAt.toDate(),
       })
-      setComments(_comments)
-    }
-  }, [data, id])
+    })
+    setComments(_comments)
+  }, [id])
 
   const add = useCallback(
     async (body, parentID) => {

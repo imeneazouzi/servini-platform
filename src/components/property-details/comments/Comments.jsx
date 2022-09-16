@@ -9,6 +9,7 @@ import {
   deleteComment as deleteCommentApi,
 } from 'services/api'
 import { useAuth } from 'services/auth'
+
 import { useComments } from './use-comments'
 
 const Comments = ({ commentsUrl, currentUserId }) => {
@@ -68,6 +69,7 @@ const Comments = ({ commentsUrl, currentUserId }) => {
             deleteComment={deleteComment}
             updateComment={updateComment}
             currentUserId={currentUserId}
+            canReply={isLoggedIn}
           />
         ))}
       </div>
