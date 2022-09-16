@@ -85,6 +85,21 @@ export function useLogout() {
   }
 }
 
+export function useRedirectWhenLoggedIn() {
+  const navigate = useNavigate()
+  const { isLoggedIn, data } = useAuth()
+  useEffect(() => {
+    if (isLoggedIn && data) {
+      console.log(isLoggedIn, data)
+      if (data.role === 'admin') {
+        navigate('/admin/dashboard')
+      } else {
+        navigate('/profile')
+      }
+    }
+  }, [isLoggedIn, data])
+}
+
 export function useLogin() {
   const [login, _user, loading, _error] = useSignInWithEmailAndPassword(auth)
   const goto = useNavigate()
@@ -96,10 +111,6 @@ export function useLogin() {
     console.log(_error.code)
     return "Unexpected error, please try again later. We're sorry for the inconvenience."
   }, [_error])
-
-  useEffect(() => {
-    if (_user) goto('/profile')
-  }, [_user, goto])
 
   return { login, loading, error }
 }

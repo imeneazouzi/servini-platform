@@ -1,10 +1,11 @@
 import './login.css'
-import { useLogin } from 'services/auth'
+import { useLogin, useRedirectWhenLoggedIn } from 'services/auth'
 import { NavLink } from 'react-router-dom'
 import signin from '../creat-acc/signin1'
 
 const Login = () => {
   const { login, loading, error } = useLogin()
+  useRedirectWhenLoggedIn()
 
   function submit(e) {
     e.preventDefault()
